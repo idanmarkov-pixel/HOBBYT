@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.AccountView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:IdanMarkovApp.Model"
+    xmlns:views="clr-namespace:IdanMarkovApp.ViewModels"
+    Title="Profile"
+    x:DataType="views:AccountViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0.7,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#0a0a1f, Light=#f0f4ff}" />
+            <GradientStop Offset="0.45" Color="{AppThemeBinding Dark=#160a30, Light=#e8eeff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#0d1e40, Light=#dde8ff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Header: avatar + name -->
+                <Grid HeightRequest="210" Margin="0,16,0,0">
+
+                    <!-- Delete button (admin only) -->
+                    <Button
+                        IsVisible="{Binding IsDeleteButtonVisible}"
+                        HorizontalOptions="End"
+                        VerticalOptions="Start"
+                        Margin="0,8,12,0"
+                        Background="Transparent"
+                        HeightRequest="48"
+                        WidthRequest="48"
+                        Command="{Binding DeleteCommand}"
+                        FontFamily="MaterialIcons"
+                        FontSize="26"
+                        Text="{Binding DeleteIcon}"
+                        TextColor="#ff6b6b" />
+
+                    <!-- Avatar ring + display name -->
+                    <VerticalStackLayout
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Spacing="12">
+
+                        <!-- Gradient-border avatar -->
+                        <Grid HorizontalOptions="Center">
+                            <!-- Gradient ring (slightly larger) -->
+                            <Ellipse
+                                WidthRequest="116"
+                                HeightRequest="116"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+                                <Ellipse.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Offset="0" Color="#C6426E" />
+                                        <GradientStop Offset="1" Color="#7c3aed" />
+                                    </LinearGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+
+                            <!-- Dark inset so only the ring shows -->
+                            <Ellipse
+                                WidthRequest="108"
+                                HeightRequest="108"
+                                Fill="#160a30"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+
+                            <!-- Avatar image -->
+                            <Border
+                                HeightRequest="104"
+                                WidthRequest="104"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                Background="Transparent"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 52">
+                                <ImageButton
+                                    Aspect="AspectFill"
+                                    Command="{Binding GetUserImageCommand}"
+                                    HeightRequest="104"
+                                    WidthRequest="104"
+                                    Source="{Binding UserImageSource, TargetNullValue='shifu.png'}" />
+                            </Border>
+                        </Grid>
+
+                        <!-- Display name under avatar -->
+                        <Label
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            HorizontalOptions="Center">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding FirstName}" />
+                                    <Span Text=" " />
+                                    <Span Text="{Binding LastName}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Admin stats card (only visible when admin views another user) -->
+                <Border
+                    IsVisible="{Binding HasAdminStats}"
+                    Margin="20,0,20,12"
+                    Padding="16,14"
+                    BackgroundColor="#10102a"
+                    Stroke="#2a2a48"
+                    StrokeShape="RoundRectangle 14">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4" HorizontalOptions="Center">
+                            <Label
+                                Text="&#xe153;"
+                                FontFamily="MaterialIcons"
+                                FontSize="24"
+                                TextColor="#C6426E"
+                                HorizontalOptions="Center" />
+                            <Label
+                                Text="{Binding AdminHobbyCount}"
+                                FontSize="22"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                HorizontalOptions="Center" />
+                            <Label
+                                Text="active hobbies"
+                                FontSize="11"
+                                TextColor="#666"
+                                HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4" HorizontalOptions="Center">
+                            <Label
+                                Text="&#xe916;"
+                                FontFamily="MaterialIcons"
+                                FontSize="24"
+                                TextColor="#5b8dee"
+                                HorizontalOptions="Center" />
+                            <Label
+                                Text="{Binding AdminSessionCount}"
+                                FontSize="22"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                HorizontalOptions="Center" />
+                            <Label
+                                Text="total sessions"
+                                FontSize="11"
+                                TextColor="#666"
+                                HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Fields card -->
+                <Border
+                    Margin="20,4,20,24"
+                    Padding="20,18"
+                    BackgroundColor="#10102a"
+                    Stroke="#2a2a48"
+                    StrokeShape="RoundRectangle 18">
+
+                    <VerticalStackLayout Spacing="4">
+
+                        <!-- First Name -->
+                        <Label
+                            Text="FIRST NAME"
+                            FontSize="11"
+                            TextColor="#7070a0"
+                            CharacterSpacing="1.5"
+                            Margin="4,0,0,4" />
+                        <Border
+                            Padding="14,0"
+                            HeightRequest="52"
+                            BackgroundColor="#1c1c35"
+                            Stroke="#333355"
+                            StrokeShape="RoundRectangle 10"
+                            Margin="0,0,0,12">
+                            <Entry
+                                FontSize="15"
+                                Placeholder="First Name"
+                                PlaceholderColor="#555575"
+                                Text="{Binding FirstName}"
+                                TextColor="White" />
+                        </Border>
+
+                        <!-- Last Name -->
+                        <Label
+                            Text="LAST NAME"
+                            FontSize="11"
+                            TextColor="#7070a0"
+                            CharacterSpacing="1.5"
+                            Margin="4,0,0,4" />
+                        <Border
+                            Padding="14,0"
+                            HeightRequest="52"
+                            BackgroundColor="#1c1c35"
+                            Stroke="#333355"
+                            StrokeShape="RoundRectangle 10"
+                            Margin="0,0,0,12">
+                            <Entry
+                                FontSize="15"
+                                Placeholder="Last Name"
+                                PlaceholderColor="#555575"
+                                Text="{Binding LastName}"
+                                TextColor="White" />
+                        </Border>
+
+                        <!-- Email (read-only) -->
+                        <Label
+                            Text="EMAIL"
+                            FontSize="11"
+                            TextColor="#7070a0"
+                            CharacterSpacing="1.5"
+                            Margin="4,0,0,4" />
+                        <Border
+                            Padding="14,0"
+                            HeightRequest="52"
+                            BackgroundColor="#161628"
+                            Stroke="#222235"
+                            StrokeShape="RoundRectangle 10"
+                            Margin="0,0,0,12">
+                            <Entry
+                                FontSize="15"
+                                Keyboard="Email"
+                                Placeholder="Email"
+                                IsEnabled="False"
+                                PlaceholderColor="#555575"
+                                Text="{Binding UserEmail}"
+                                TextColor="#55557a" />
+                        </Border>
+
+                        <!-- Mobile -->
+                        <Label
+                            Text="MOBILE"
+                            FontSize="11"
+                            TextColor="#7070a0"
+                            CharacterSpacing="1.5"
+                            Margin="4,0,0,4" />
+                        <Border
+                            Padding="14,0"
+                            HeightRequest="52"
+                            BackgroundColor="#1c1c35"
+                            Stroke="#333355"
+                            StrokeShape="RoundRectangle 10"
+                            Margin="0,0,0,16">
+                            <Entry
+                                FontSize="15"
+                                Keyboard="Telephone"
+                                Placeholder="Mobile"
+                                PlaceholderColor="#555575"
+                                Text="{Binding UserMobile}"
+                                TextColor="White" />
+                        </Border>
+
+                        <!-- Error Message -->
+                        <Label
+                            IsVisible="{Binding ErrorMessageIsVisible}"
+                            Text="{Binding ErrorMessage}"
+                            TextColor="#ff6b6b"
+                            FontSize="13"
+                            Margin="4,0,0,8" />
+
+                        <!-- Save button with gradient -->
+                        <Button
+                            Command="{Binding UpdateCommand}"
+                            CornerRadius="12"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            HeightRequest="52"
+                            Text="Save Changes"
+                            TextColor="White"
+                            Margin="0,4,0,0">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Offset="0" Color="#C6426E" />
+                                    <GradientStop Offset="1" Color="#7c3aed" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading overlay -->
+        <Grid
+            HorizontalOptions="Fill"
+            IsVisible="{Binding IsBusy}"
+            VerticalOptions="Fill">
+            <BoxView
+                BackgroundColor="#0a0a1f"
+                Opacity="0.88"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill" />
+            <ActivityIndicator
+                IsRunning="True"
+                WidthRequest="60"
+                Color="#C6426E" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

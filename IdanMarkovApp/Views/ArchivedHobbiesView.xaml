@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.ArchivedHobbiesView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:IdanMarkovApp.ViewModels"
+    xmlns:model="clr-namespace:IdanMarkovApp.Model"
+    x:Name="archivedPage"
+    Title="Archived Hobbies"
+    x:DataType="vm:ArchivedHobbiesViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#1a1a2e, Light=#f0f4ff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#16213e, Light=#e4ecff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+
+        <!-- Empty state -->
+        <VerticalStackLayout
+            IsVisible="{Binding HasNoHobbies}"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="12"
+            Padding="40,0">
+            <Label
+                Text="&#xe2ac;"
+                FontFamily="MaterialIcons"
+                FontSize="72"
+                TextColor="#333355"
+                HorizontalOptions="Center" />
+            <Label
+                Text="No archived hobbies"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#5555aa"
+                HorizontalOptions="Center" />
+            <Label
+                Text="Hobbies you archive will appear here. You can restore them any time."
+                FontSize="13"
+                TextColor="#555"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- Archived list -->
+        <CollectionView
+            ItemsSource="{Binding ArchivedHobbies}"
+            Margin="14,12,14,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Hobby">
+                    <Border
+                        Margin="0,0,0,10"
+                        Padding="16,14"
+                        Stroke="#2a2a40"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Offset="0.0" Color="#252540" />
+                                <GradientStop Offset="1.0" Color="#1c1c30" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+
+                            <!-- Name + category -->
+                            <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="8">
+                                <Label
+                                    Text="{Binding Name}"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="#9090b0"
+                                    VerticalOptions="Center" />
+                                <Border
+                                    Padding="6,2"
+                                    BackgroundColor="#1a1a30"
+                                    StrokeShape="RoundRectangle 8"
+                                    StrokeThickness="0"
+                                    VerticalOptions="Center">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Category}" Value="{x:Null}">
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Category}" Value="">
+                                            <Setter Property="IsVisible" Value="False" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label
+                                        Text="{Binding Category}"
+                                        FontSize="10"
+                                        TextColor="#555577" />
+                                </Border>
+                            </HorizontalStackLayout>
+
+                            <!-- Description -->
+                            <Label
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Text="{Binding Description}"
+                                FontSize="12"
+                                TextColor="#555566"
+                                Margin="0,4,0,0">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Description}" Value="{x:Null}">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Description}" Value="">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+
+                            <!-- Archived label -->
+                            <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Spacing="5" Margin="0,6,0,0">
+                                <Label
+                                    Text="&#xe2ac;"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="13"
+                                    TextColor="#444466"
+                                    VerticalOptions="Center" />
+                                <Label
+                                    Text="Archived"
+                                    FontSize="11"
+                                    TextColor="#444466"
+                                    VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <!-- Action buttons -->
+                            <VerticalStackLayout
+                                Grid.RowSpan="3"
+                                Grid.Column="1"
+                                VerticalOptions="Center"
+                                Spacing="4">
+
+                                <!-- Restore (unarchive icon) -->
+                                <Button
+                                    BackgroundColor="Transparent"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="22"
+                                    Text="&#xe8d5;"
+                                    TextColor="#4caf82"
+                                    Command="{Binding Source={x:Reference archivedPage}, Path=BindingContext.RestoreCommand}"
+                                    CommandParameter="{Binding .}"
+                                    WidthRequest="44"
+                                    HeightRequest="40"
+                                    Padding="0"
+                                    ToolTipProperties.Text="Restore" />
+
+                                <!-- Delete permanently (delete_forever icon) -->
+                                <Button
+                                    BackgroundColor="Transparent"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="22"
+                                    Text="&#xe92b;"
+                                    TextColor="#ff4444"
+                                    Command="{Binding Source={x:Reference archivedPage}, Path=BindingContext.DeletePermanentlyCommand}"
+                                    CommandParameter="{Binding .}"
+                                    WidthRequest="44"
+                                    HeightRequest="40"
+                                    Padding="0"
+                                    ToolTipProperties.Text="Delete permanently" />
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Loading overlay -->
+        <Grid HorizontalOptions="Fill" IsVisible="{Binding IsBusy}" VerticalOptions="Fill">
+            <BoxView BackgroundColor="#0a0a1f" HorizontalOptions="Fill" Opacity="0.88" VerticalOptions="Fill" />
+            <ActivityIndicator IsRunning="True" WidthRequest="60" Color="#C6426E" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

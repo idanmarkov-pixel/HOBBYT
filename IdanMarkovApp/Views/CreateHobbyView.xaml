@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.CreateHobbyView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:IdanMarkovApp.ViewModels"
+    x:Name="createPage"
+    Title="{Binding PageTitle}"
+    x:DataType="vm:CreateHobbyViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#1a1a2e, Light=#f0f4ff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#16213e, Light=#e4ecff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Margin="20,20,20,30" Spacing="8">
+
+                <!-- Delete button (edit mode only) -->
+                <HorizontalStackLayout IsVisible="{Binding IsDeleteVisible}" HorizontalOptions="End">
+                    <Button
+                        Command="{Binding DeleteCommand}"
+                        FontFamily="MaterialIcons"
+                        FontSize="32"
+                        Text="&#xe872;"
+                        BackgroundColor="Transparent"
+                        TextColor="#ff6b6b" />
+                </HorizontalStackLayout>
+
+                <!-- Template mode notice -->
+                <Border
+                    IsVisible="{Binding IsTemplateMode}"
+                    Padding="12,8"
+                    Stroke="#C6426E"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    BackgroundColor="#2a1020"
+                    Margin="0,0,0,4">
+                    <Label
+                        Text="&#xe88e;  Customizing a public hobby — name and description are locked. Adjust schedule and goal to your liking."
+                        FontFamily="MaterialIcons"
+                        TextColor="#ffaacc"
+                        FontSize="12" />
+                </Border>
+
+                <!-- Name -->
+                <Label Text="Hobby Name *" TextColor="Wheat" FontSize="14" Margin="0,8,0,0" />
+                <Border Padding="10" HeightRequest="55" Stroke="#333355" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <Entry
+                        Placeholder="e.g. Guitar, Drawing, Running..."
+                        Text="{Binding HobbyName}"
+                        IsEnabled="{Binding IsNameEditable}"
+                        TextColor="Wheat"
+                        PlaceholderColor="#aaa" />
+                </Border>
+
+                <!-- Description -->
+                <Label Text="Description" TextColor="Wheat" FontSize="14" Margin="0,8,0,0" />
+                <Border Padding="10" HeightRequest="55" Stroke="#333355" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <Entry
+                        Placeholder="Short description (optional)"
+                        Text="{Binding Description}"
+                        IsEnabled="{Binding IsNameEditable}"
+                        TextColor="Wheat"
+                        PlaceholderColor="#aaa" />
+                </Border>
+
+                <!-- Category -->
+                <Label Text="Category" TextColor="Wheat" FontSize="14" Margin="0,8,0,0" />
+                <Border Padding="10,4" HeightRequest="55" Stroke="#333355" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <Picker
+                        ItemsSource="{Binding Categories}"
+                        SelectedItem="{Binding Category, Mode=TwoWay}"
+                        Title="Select a category (optional)"
+                        TitleColor="#aaa"
+                        TextColor="Wheat" />
+                </Border>
+
+                <!-- Goal Duration -->
+                <Label Text="Goal Duration (minutes per session) *" TextColor="Wheat" FontSize="14" Margin="0,8,0,0" />
+                <Border Padding="10" HeightRequest="55" Stroke="#333355" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <Entry
+                        Placeholder="e.g. 30"
+                        Keyboard="Numeric"
+                        Text="{Binding GoalDuration}"
+                        TextColor="Wheat"
+                        PlaceholderColor="#aaa" />
+                </Border>
+
+                <!-- Notify Lead Time (optional) -->
+                <Label Text="Notify me before session (minutes)" TextColor="Wheat" FontSize="14" Margin="0,8,0,0" />
+                <Border Padding="10" HeightRequest="55" Stroke="#333355" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <Entry
+                        Placeholder="e.g. 15  (leave blank to use global setting)"
+                        Keyboard="Numeric"
+                        Text="{Binding NotifyMinutesBefore}"
+                        TextColor="Wheat"
+                        PlaceholderColor="#aaa" />
+                </Border>
+
+                <!-- Schedule Days -->
+                <Label Text="Schedule Days" TextColor="Wheat" FontSize="14" Margin="0,8,0,0" />
+                <Border Padding="12,10" Stroke="#333355" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="8">
+
+                        <!-- Every day shortcut -->
+                        <Grid ColumnDefinitions="Auto,*">
+                            <CheckBox IsChecked="{Binding IsEveryDay}" Color="#C6426E" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="Every day" TextColor="#C6426E" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+
+                        <!-- Individual days -->
+                        <Grid ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="2">
+
+                            <VerticalStackLayout Grid.Column="0" Spacing="2" HorizontalOptions="Center">
+                                <Label Text="Sun" TextColor="Wheat" FontSize="11" HorizontalOptions="Center" />
+                                <CheckBox IsChecked="{Binding IsSunday}" Color="Wheat" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="Center">
+                                <Label Text="Mon" TextColor="Wheat" FontSize="11" HorizontalOptions="Center" />
+                                <CheckBox IsChecked="{Binding IsMonday}" Color="Wheat" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="Center">
+                                <Label Text="Tue" TextColor="Wheat" FontSize="11" HorizontalOptions="Center" />
+                                <CheckBox IsChecked="{Binding IsTuesday}" Color="Wheat" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="3" Spacing="2" HorizontalOptions="Center">
+                                <Label Text="Wed" TextColor="Wheat" FontSize="11" HorizontalOptions="Center" />
+                                <CheckBox IsChecked="{Binding IsWednesday}" Color="Wheat" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="4" Spacing="2" HorizontalOptions="Center">
+                                <Label Text="Thu" TextColor="Wheat" FontSize="11" HorizontalOptions="Center" />
+                                <CheckBox IsChecked="{Binding IsThursday}" Color="Wheat" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="5" Spacing="2" HorizontalOptions="Center">
+                                <Label Text="Fri" TextColor="Wheat" FontSize="11" HorizontalOptions="Center" />
+                                <CheckBox IsChecked="{Binding IsFriday}" Color="Wheat" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="6" Spacing="2" HorizontalOptions="Center">
+                                <Label Text="Sat" TextColor="Wheat" FontSize="11" HorizontalOptions="Center" />
+                                <CheckBox IsChecked="{Binding IsSaturday}" Color="Wheat" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Preferred Times (multiple) -->
+                <Label Text="Preferred Times" TextColor="Wheat" FontSize="14" Margin="0,8,0,0" />
+                <Border Padding="12,10" Stroke="#333355" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="8">
+
+                        <!-- Added times as chips -->
+                        <FlexLayout
+                            Wrap="Wrap"
+                            Direction="Row"
+                            JustifyContent="Start"
+                            IsVisible="{Binding HasScheduleTimes}">
+                            <BindableLayout.ItemsSource>
+                                <Binding Path="ScheduleTimes" />
+                            </BindableLayout.ItemsSource>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Border
+                                        Margin="0,0,6,6"
+                                        Padding="10,5"
+                                        BackgroundColor="#C6426E"
+                                        StrokeShape="RoundRectangle 16"
+                                        StrokeThickness="0">
+                                        <HorizontalStackLayout Spacing="6">
+                                            <Label Text="{Binding .}" TextColor="White" FontSize="13" VerticalOptions="Center" />
+                                            <Label
+                                                Text="&#xe5cd;"
+                                                FontFamily="MaterialIcons"
+                                                FontSize="14"
+                                                TextColor="White"
+                                                VerticalOptions="Center">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer
+                                                        Command="{Binding Source={x:Reference createPage}, Path=BindingContext.RemoveTimeCommand}"
+                                                        CommandParameter="{Binding .}" />
+                                                </Label.GestureRecognizers>
+                                            </Label>
+                                        </HorizontalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+
+                        <!-- Add time row -->
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TimePicker
+                                Grid.Column="0"
+                                Time="{Binding NewTime}"
+                                TextColor="Wheat" />
+                            <Button
+                                Grid.Column="1"
+                                Command="{Binding AddTimeCommand}"
+                                Text="Add"
+                                FontSize="13"
+                                HeightRequest="40"
+                                CornerRadius="8"
+                                BackgroundColor="#C6426E" />
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Public toggle (hidden in template mode) -->
+                <Border
+                    IsVisible="{Binding IsPublicToggleVisible}"
+                    Padding="14,10"
+                    Stroke="#333355"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    Margin="0,8,0,0">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="Make this hobby public" TextColor="Wheat" FontSize="15" />
+                            <Label Text="Others can discover and add it to their list" TextColor="#aaa" FontSize="12" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" IsToggled="{Binding IsPublic}" OnColor="#C6426E" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- Error -->
+                <Label
+                    IsVisible="{Binding ErrorMessageIsVisible}"
+                    Text="{Binding ErrorMessage}"
+                    TextColor="#ff4dd2"
+                    Margin="4,4,0,0" />
+
+                <!-- Save -->
+                <Border
+                    Margin="0,16,0,0"
+                    HeightRequest="50"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0.0" Color="#C6426E" />
+                            <GradientStop Offset="1.0" Color="#7c3aed" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Button
+                        Command="{Binding SaveCommand}"
+                        BackgroundColor="Transparent"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        Text="Save Hobby" />
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading overlay -->
+        <Grid HorizontalOptions="Fill" IsVisible="{Binding IsBusy}" VerticalOptions="Fill">
+            <BoxView BackgroundColor="#0a0a1f" HorizontalOptions="Fill" Opacity="0.88" VerticalOptions="Fill" />
+            <ActivityIndicator IsRunning="True" WidthRequest="80" Color="#C6426E" />
+        </Grid>
+    </Grid>
+
+</ContentPage>

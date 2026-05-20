@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.MainPageView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:IdanMarkovApp.ViewModels"
+    xmlns:model="clr-namespace:IdanMarkovApp.Model"
+    x:Name="page"
+    Title="HOBBYT"
+    x:DataType="vm:MainPageViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#1a1a2e, Light=#f0f4ff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#16213e, Light=#e4ecff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Greeting header -->
+        <VerticalStackLayout Grid.Row="0" Margin="20,16,20,4">
+            <Label
+                Text="{Binding Greeting}"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="Wheat" />
+            <Label
+                Text="Your hobbies"
+                FontSize="14"
+                TextColor="#888" />
+
+            <!-- First-launch welcome banner -->
+            <Border
+                IsVisible="{Binding ShowWelcomeBanner}"
+                Margin="0,12,0,0"
+                Padding="14,12"
+                BackgroundColor="#120a28"
+                Stroke="#9d4edd"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="1">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="3">
+                        <Label Text="Welcome to HOBBYT!" TextColor="White" FontSize="15" FontAttributes="Bold" />
+                        <Label Text="Tap + to add your first hobby, or browse the community below." TextColor="#9090c0" FontSize="12" />
+                    </VerticalStackLayout>
+                    <Button
+                        Grid.Column="1"
+                        Text="&#xe5cd;"
+                        FontFamily="MaterialIcons"
+                        FontSize="20"
+                        BackgroundColor="Transparent"
+                        TextColor="#555575"
+                        Command="{Binding DismissWelcomeCommand}"
+                        Padding="0"
+                        WidthRequest="36"
+                        HeightRequest="36"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Content area -->
+        <Grid Grid.Row="1">
+
+            <!-- Empty state -->
+            <VerticalStackLayout
+                IsVisible="{Binding HasNoHobbies}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="10"
+                Padding="40,0">
+                <Label
+                    Text="&#xe153;"
+                    FontFamily="MaterialIcons"
+                    FontSize="80"
+                    TextColor="#333355"
+                    HorizontalOptions="Center" />
+                <Label
+                    Text="No hobbies yet"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="#5555aa"
+                    HorizontalOptions="Center"
+                    Margin="0,4,0,0" />
+                <Label
+                    Text="Tap the + button below to add your first hobby"
+                    FontSize="13"
+                    TextColor="#555"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center" />
+                <Label
+                    Text="— or —"
+                    FontSize="12"
+                    TextColor="#444"
+                    HorizontalOptions="Center"
+                    Margin="0,8,0,0" />
+                <Button
+                    Command="{Binding DiscoverCommand}"
+                    Text="Browse community hobbies"
+                    FontSize="14"
+                    BackgroundColor="#1e1e38"
+                    TextColor="#9090c0"
+                    BorderColor="#333355"
+                    BorderWidth="1"
+                    CornerRadius="20"
+                    HeightRequest="40"
+                    Padding="20,0"
+                    HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Hobby list -->
+            <RefreshView
+                IsVisible="{Binding HasHobbies}"
+                Command="{Binding RefreshCommand}"
+                IsRefreshing="{Binding IsRefreshing}"
+                RefreshColor="#C6426E">
+            <CollectionView
+                ItemsSource="{Binding HobbyItems}"
+                SelectionMode="Single"
+                SelectedItem="{Binding SelectedHobby}"
+                Margin="14,0,14,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HobbyItemViewModel">
+                        <Border
+                            Margin="0,6,0,0"
+                            Padding="16,12"
+                            Stroke="#2a2a40"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Offset="0.0" Color="#252540" />
+                                    <GradientStop Offset="1.0" Color="#1c1c30" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <!-- Hobby info (tap to edit) -->
+                                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                    <!-- Name + category chip -->
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label
+                                            Text="{Binding Name}"
+                                            FontSize="17"
+                                            FontAttributes="Bold"
+                                            TextColor="Wheat"
+                                            VerticalOptions="Center" />
+                                        <Border
+                                            IsVisible="{Binding HasCategory}"
+                                            Padding="6,2"
+                                            BackgroundColor="#1e1e3a"
+                                            StrokeShape="RoundRectangle 8"
+                                            StrokeThickness="0"
+                                            VerticalOptions="Center">
+                                            <Label
+                                                Text="{Binding Category}"
+                                                FontSize="10"
+                                                TextColor="#9090c0" />
+                                        </Border>
+                                    </HorizontalStackLayout>
+                                    <Label
+                                        IsVisible="{Binding HasDescription}"
+                                        Text="{Binding Description}"
+                                        FontSize="13"
+                                        TextColor="#999" />
+                                    <HorizontalStackLayout
+                                        IsVisible="{Binding HasScheduleDays}"
+                                        Spacing="6"
+                                        Margin="0,2,0,0">
+                                        <Label
+                                            Text="&#xe8b5;"
+                                            FontFamily="MaterialIcons"
+                                            FontSize="14"
+                                            TextColor="#C6426E"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            Text="{Binding ScheduleDays}"
+                                            FontSize="12"
+                                            TextColor="#C6426E"
+                                            VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label
+                                            Text="&#xe423;"
+                                            FontFamily="MaterialIcons"
+                                            FontSize="14"
+                                            TextColor="#9090c0"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            Text="{Binding GoalDurationMinutes, StringFormat='{0} min'}"
+                                            FontSize="12"
+                                            TextColor="#9090c0"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            IsVisible="{Binding HasScheduleTime}"
+                                            Text="{Binding ScheduleTime, StringFormat='· {0}'}"
+                                            FontSize="12"
+                                            TextColor="#9090c0"
+                                            VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <!-- Streak + week summary -->
+                                    <HorizontalStackLayout Spacing="12" IsVisible="{Binding HasStreak}">
+                                        <HorizontalStackLayout Spacing="4">
+                                            <Label
+                                                Text="&#xe80b;"
+                                                FontFamily="MaterialIcons"
+                                                FontSize="13"
+                                                TextColor="#FFA040"
+                                                VerticalOptions="Center" />
+                                            <Label
+                                                Text="{Binding StreakDisplay}"
+                                                FontSize="12"
+                                                TextColor="#FFA040"
+                                                VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
+                                        <Label
+                                            Text="{Binding WeekSummary}"
+                                            FontSize="12"
+                                            TextColor="#5b8dee"
+                                            VerticalOptions="Center"
+                                            IsVisible="{Binding HasWeekSummary}" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Right-side actions -->
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    VerticalOptions="Center"
+                                    Spacing="0">
+                                    <!-- Check-in -->
+                                    <Button
+                                        BackgroundColor="Transparent"
+                                        FontFamily="MaterialIcons"
+                                        FontSize="34"
+                                        Text="{Binding CheckInIcon}"
+                                        TextColor="{Binding CheckInColor}"
+                                        Command="{Binding Source={x:Reference page}, Path=BindingContext.CheckInCommand}"
+                                        CommandParameter="{Binding .}"
+                                        WidthRequest="50"
+                                        HeightRequest="46"
+                                        Padding="0" />
+                                    <!-- History -->
+                                    <Button
+                                        BackgroundColor="Transparent"
+                                        FontFamily="MaterialIcons"
+                                        FontSize="18"
+                                        Text="&#xe889;"
+                                        TextColor="#444466"
+                                        Command="{Binding Source={x:Reference page}, Path=BindingContext.ViewHistoryCommand}"
+                                        CommandParameter="{Binding .}"
+                                        WidthRequest="50"
+                                        HeightRequest="28"
+                                        Padding="0" />
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            </RefreshView>
+
+            <!-- Loading overlay -->
+            <Grid HorizontalOptions="Fill" IsVisible="{Binding IsBusy}" VerticalOptions="Fill">
+                <BoxView BackgroundColor="#0a0a1f" HorizontalOptions="Fill" Opacity="0.88" VerticalOptions="Fill" />
+                <ActivityIndicator IsRunning="True" WidthRequest="80" Color="#C6426E" />
+            </Grid>
+
+        </Grid>
+
+        <!-- Bottom action buttons -->
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Margin="0,8,16,20" Spacing="10">
+            <!-- Stats -->
+            <Button
+                Command="{Binding ViewStatsCommand}"
+                CornerRadius="30"
+                FontFamily="MaterialIcons"
+                FontSize="26"
+                HeightRequest="60"
+                WidthRequest="60"
+                Text="&#xe801;"
+                BackgroundColor="#2a2a50"
+                TextColor="#9090c0" />
+            <!-- Discover public hobbies -->
+            <Button
+                Command="{Binding DiscoverCommand}"
+                CornerRadius="30"
+                FontFamily="MaterialIcons"
+                FontSize="26"
+                HeightRequest="60"
+                WidthRequest="60"
+                Text="&#xe7ff;"
+                BackgroundColor="#2a2a50"
+                TextColor="#9090c0" />
+            <!-- Add hobby FAB -->
+            <Button
+                Command="{Binding AddHobbyCommand}"
+                CornerRadius="30"
+                FontFamily="MaterialIcons"
+                FontSize="30"
+                HeightRequest="60"
+                WidthRequest="60"
+                Text="&#xe145;"
+                BackgroundColor="#C6426E"
+                TextColor="White" />
+        </HorizontalStackLayout>
+
+    </Grid>
+
+</ContentPage>

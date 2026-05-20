@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.SessionHistoryView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:IdanMarkovApp.ViewModels"
+    xmlns:model="clr-namespace:IdanMarkovApp.Model"
+    x:Name="historyPage"
+    Title="{Binding HobbyName}"
+    x:DataType="vm:SessionHistoryViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#1a1a2e, Light=#f0f4ff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#16213e, Light=#e4ecff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+
+        <!-- Empty state -->
+        <VerticalStackLayout
+            IsVisible="{Binding HasNoSessions}"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="12">
+            <Label
+                Text="&#xe889;"
+                FontFamily="MaterialIcons"
+                FontSize="72"
+                TextColor="#333355"
+                HorizontalOptions="Center" />
+            <Label
+                Text="No sessions recorded yet"
+                FontSize="18"
+                TextColor="#666"
+                HorizontalOptions="Center" />
+            <Label
+                Text="Check in on the main page to start tracking"
+                FontSize="13"
+                TextColor="#444"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- Session list -->
+        <CollectionView
+            ItemsSource="{Binding Sessions}"
+            Margin="14,8,14,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:HobbySession">
+                    <Border
+                        Margin="0,5"
+                        Padding="16,14"
+                        Stroke="#2a2a40"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="1">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Offset="0.0" Color="#252540" />
+                                <GradientStop Offset="1.0" Color="#1c1c30" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+
+                            <!-- Date -->
+                            <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="8">
+                                <Label
+                                    Text="&#xe916;"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="16"
+                                    TextColor="#9090c0"
+                                    VerticalOptions="Center" />
+                                <Label
+                                    Text="{Binding Date}"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="Wheat"
+                                    VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <!-- Duration -->
+                            <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="8" Margin="0,6,0,0">
+                                <Label
+                                    Text="&#xe423;"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="14"
+                                    TextColor="#C6426E"
+                                    VerticalOptions="Center" />
+                                <Label
+                                    Text="{Binding DurationMinutes, StringFormat='{0} min'}"
+                                    FontSize="14"
+                                    TextColor="#C6426E"
+                                    VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <!-- Notes (shown only when present) -->
+                            <HorizontalStackLayout
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Spacing="6"
+                                Margin="0,5,0,0">
+                                <HorizontalStackLayout.Triggers>
+                                    <DataTrigger TargetType="HorizontalStackLayout" Binding="{Binding Notes}" Value="{x:Null}">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="HorizontalStackLayout" Binding="{Binding Notes}" Value="">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                </HorizontalStackLayout.Triggers>
+                                <Label
+                                    Text="&#xe88e;"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="13"
+                                    TextColor="#555577"
+                                    VerticalOptions="Center" />
+                                <Label
+                                    Text="{Binding Notes}"
+                                    FontSize="12"
+                                    TextColor="#9090c0"
+                                    VerticalOptions="Center"
+                                    LineBreakMode="WordWrap" />
+                            </HorizontalStackLayout>
+
+                            <!-- Edit + Delete buttons -->
+                            <VerticalStackLayout
+                                Grid.RowSpan="3"
+                                Grid.Column="1"
+                                VerticalOptions="Center"
+                                Spacing="0">
+                                <Button
+                                    BackgroundColor="Transparent"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="20"
+                                    Text="&#xe3c9;"
+                                    TextColor="#5b8dee"
+                                    Command="{Binding Source={x:Reference historyPage}, Path=BindingContext.EditSessionCommand}"
+                                    CommandParameter="{Binding .}"
+                                    WidthRequest="44"
+                                    HeightRequest="36"
+                                    Padding="0" />
+                                <Button
+                                    BackgroundColor="Transparent"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="20"
+                                    Text="&#xe872;"
+                                    TextColor="#444466"
+                                    Command="{Binding Source={x:Reference historyPage}, Path=BindingContext.DeleteSessionCommand}"
+                                    CommandParameter="{Binding .}"
+                                    WidthRequest="44"
+                                    HeightRequest="36"
+                                    Padding="0" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Loading overlay -->
+        <Grid HorizontalOptions="Fill" IsVisible="{Binding IsBusy}" VerticalOptions="Fill">
+            <BoxView BackgroundColor="#0a0a1f" HorizontalOptions="Fill" Opacity="0.7" VerticalOptions="Fill" />
+            <ActivityIndicator IsRunning="True" WidthRequest="60" Color="#C6426E" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

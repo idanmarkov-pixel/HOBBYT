@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.AdminView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:IdanMarkovApp.ViewModels"
+    Title="Admin"
+    x:DataType="vm:AdminViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#1a1a2e, Light=#f0f4ff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#16213e, Light=#e4ecff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24,20,40" Spacing="16">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="4" Margin="0,0,0,8">
+                <Label
+                    Text="&#xe8d0;"
+                    FontFamily="MaterialIcons"
+                    FontSize="48"
+                    TextColor="#C6426E"
+                    HorizontalOptions="Center" />
+                <Label
+                    Text="Admin Panel"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalOptions="Center" />
+                <Label
+                    Text="{Binding AdminName, StringFormat='Signed in as {0}'}"
+                    FontSize="13"
+                    TextColor="#9090c0"
+                    HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Stats row -->
+            <Label Text="APP STATISTICS" TextColor="#888" FontSize="11" FontAttributes="Bold" Margin="4,0,0,0" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                <!-- Total users -->
+                <Border
+                    Grid.Column="0"
+                    Padding="14,14"
+                    Stroke="#2a2a40"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1"
+                    BackgroundColor="#10102a">
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label
+                            Text="&#xe7ef;"
+                            FontFamily="MaterialIcons"
+                            FontSize="28"
+                            TextColor="#5b8dee"
+                            HorizontalOptions="Center" />
+                        <Label
+                            Text="{Binding TotalUsers}"
+                            FontSize="26"
+                            FontAttributes="Bold"
+                            TextColor="Wheat"
+                            HorizontalOptions="Center" />
+                        <Label Text="Total Users" TextColor="#555" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Public hobbies -->
+                <Border
+                    Grid.Column="1"
+                    Padding="14,14"
+                    Stroke="#2a2a40"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1"
+                    BackgroundColor="#10102a">
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label
+                            Text="&#xe153;"
+                            FontFamily="MaterialIcons"
+                            FontSize="28"
+                            TextColor="#C6426E"
+                            HorizontalOptions="Center" />
+                        <Label
+                            Text="{Binding TotalPublicHobbies}"
+                            FontSize="26"
+                            FontAttributes="Bold"
+                            TextColor="Wheat"
+                            HorizontalOptions="Center" />
+                        <Label Text="Public Hobbies" TextColor="#555" FontSize="11" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Users section -->
+            <Label Text="USER MANAGEMENT" TextColor="#888" FontSize="11" FontAttributes="Bold" Margin="4,8,0,0" />
+            <Border
+                Padding="0"
+                Stroke="#2a2a40"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="1"
+                BackgroundColor="#10102a">
+                <Grid ColumnDefinitions="Auto,*,Auto" Padding="16,14">
+                    <Label
+                        Grid.Column="0"
+                        Text="&#xe7ef;"
+                        FontFamily="MaterialIcons"
+                        FontSize="24"
+                        TextColor="#9090c0"
+                        VerticalOptions="Center"
+                        Margin="0,0,12,0" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="View All Users" TextColor="Wheat" FontSize="16" />
+                        <Label Text="Grant or revoke admin rights" TextColor="#555" FontSize="12" />
+                    </VerticalStackLayout>
+                    <Label
+                        Grid.Column="2"
+                        Text="&#xe5c8;"
+                        FontFamily="MaterialIcons"
+                        FontSize="22"
+                        TextColor="#C6426E"
+                        VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToUsersListViewCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+            </Border>
+
+            <!-- Content section -->
+            <Label Text="CONTENT MANAGEMENT" TextColor="#888" FontSize="11" FontAttributes="Bold" Margin="4,8,0,0" />
+            <Border
+                Padding="0"
+                Stroke="#2a2a40"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="1"
+                BackgroundColor="#10102a">
+                <Grid ColumnDefinitions="Auto,*,Auto" Padding="16,14">
+                    <Label
+                        Grid.Column="0"
+                        Text="&#xe153;"
+                        FontFamily="MaterialIcons"
+                        FontSize="24"
+                        TextColor="#9090c0"
+                        VerticalOptions="Center"
+                        Margin="0,0,12,0" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="Public Hobbies" TextColor="Wheat" FontSize="16" />
+                        <Label Text="Review and remove community hobbies" TextColor="#555" FontSize="12" />
+                    </VerticalStackLayout>
+                    <Label
+                        Grid.Column="2"
+                        Text="&#xe5c8;"
+                        FontFamily="MaterialIcons"
+                        FontSize="22"
+                        TextColor="#C6426E"
+                        VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding NavigateToPublicHobbiesViewCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+            </Border>
+
+            <!-- CTA buttons row -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,0">
+
+                <Border
+                    Grid.Column="0"
+                    HeightRequest="50"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0.0" Color="#5b8dee" />
+                            <GradientStop Offset="1.0" Color="#3a6ab5" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Button
+                        Command="{Binding NavigateToUsersListViewCommand}"
+                        BackgroundColor="Transparent"
+                        Text="Manage Users"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="White" />
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    HeightRequest="50"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0.0" Color="#C6426E" />
+                            <GradientStop Offset="1.0" Color="#7c3aed" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Button
+                        Command="{Binding NavigateToPublicHobbiesViewCommand}"
+                        BackgroundColor="Transparent"
+                        Text="Public Hobbies"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="White" />
+                </Border>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

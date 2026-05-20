@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.OnboardingView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:IdanMarkovApp.ViewModels"
+    NavigationPage.HasNavigationBar="False"
+    x:DataType="vm:OnboardingViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0.7,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#0a0a1f, Light=#f0f4ff}" />
+            <GradientStop Offset="0.5" Color="{AppThemeBinding Dark=#160a30, Light=#e8eeff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#0d1e40, Light=#dde8ff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="*,Auto,Auto">
+
+        <!-- Slide area (one visible at a time) -->
+        <Grid Grid.Row="0">
+
+            <!-- Slide 0: Track your passions -->
+            <VerticalStackLayout
+                IsVisible="{Binding IsPage0}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="24"
+                Padding="40,0">
+                <Label Text="&#xe153;" FontFamily="MaterialIcons" FontSize="96"
+                       TextColor="#C6426E" HorizontalOptions="Center" />
+                <Label Text="Track your passions"
+                       FontSize="28" FontAttributes="Bold" TextColor="White"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                <Label Text="Add any hobby — from guitar to running to coding. Set a schedule and daily goal, and HOBBYT keeps you on track."
+                       FontSize="15" TextColor="#9090c0"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" LineHeight="1.5" />
+            </VerticalStackLayout>
+
+            <!-- Slide 1: Build streaks -->
+            <VerticalStackLayout
+                IsVisible="{Binding IsPage1}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="24"
+                Padding="40,0">
+                <Label Text="&#xe80b;" FontFamily="MaterialIcons" FontSize="96"
+                       TextColor="#FFA040" HorizontalOptions="Center" />
+                <Label Text="Build lasting streaks"
+                       FontSize="28" FontAttributes="Bold" TextColor="White"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                <Label Text="Check in after each session to log your time and notes. Watch your streak grow — hit 7, 30, and 100-day milestones!"
+                       FontSize="15" TextColor="#9090c0"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" LineHeight="1.5" />
+            </VerticalStackLayout>
+
+            <!-- Slide 2: Discover & share -->
+            <VerticalStackLayout
+                IsVisible="{Binding IsPage2}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="24"
+                Padding="40,0">
+                <Label Text="&#xe7ff;" FontFamily="MaterialIcons" FontSize="96"
+                       TextColor="#5b8dee" HorizontalOptions="Center" />
+                <Label Text="Discover &amp; share"
+                       FontSize="28" FontAttributes="Bold" TextColor="White"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                <Label Text="Browse community hobbies for inspiration, or share your own with the world. Help others find their next passion."
+                       FontSize="15" TextColor="#9090c0"
+                       HorizontalOptions="Center" HorizontalTextAlignment="Center" LineHeight="1.5" />
+            </VerticalStackLayout>
+
+        </Grid>
+
+        <!-- Page dots -->
+        <HorizontalStackLayout
+            Grid.Row="1"
+            HorizontalOptions="Center"
+            Spacing="8"
+            Margin="0,0,0,28">
+            <BoxView WidthRequest="28" HeightRequest="6" CornerRadius="3" Color="{Binding Dot0Color}" />
+            <BoxView WidthRequest="28" HeightRequest="6" CornerRadius="3" Color="{Binding Dot1Color}" />
+            <BoxView WidthRequest="28" HeightRequest="6" CornerRadius="3" Color="{Binding Dot2Color}" />
+        </HorizontalStackLayout>
+
+        <!-- Action buttons -->
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*" Margin="24,0,24,44" ColumnSpacing="12">
+
+            <Button
+                Grid.Column="0"
+                Command="{Binding SkipCommand}"
+                Text="Skip"
+                FontSize="15"
+                BackgroundColor="Transparent"
+                TextColor="#555577"
+                HeightRequest="52"
+                Padding="16,0" />
+
+            <Border
+                Grid.Column="1"
+                HeightRequest="52"
+                StrokeShape="RoundRectangle 14"
+                StrokeThickness="0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Offset="0.0" Color="#C6426E" />
+                        <GradientStop Offset="1.0" Color="#7c3aed" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Button
+                    Command="{Binding NextCommand}"
+                    Text="{Binding NextLabel}"
+                    BackgroundColor="Transparent"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    TextColor="White" />
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

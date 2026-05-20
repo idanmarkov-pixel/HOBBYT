@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.SignUpView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:IdanMarkovApp.ViewModels"
+    x:DataType="views:SignUpViewModel"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0.7,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#0a0a1f, Light=#f0f4ff}" />
+            <GradientStop Offset="0.45" Color="{AppThemeBinding Dark=#160a30, Light=#e8eeff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#0d1e40, Light=#dde8ff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="28,0" Spacing="0">
+
+                <!-- Header -->
+                <Label
+                    Text="Create Account"
+                    FontSize="32"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    Margin="0,60,0,6" />
+                <Label
+                    Text="Join HOBBYT and start tracking"
+                    FontSize="14"
+                    TextColor="#7070a0"
+                    HorizontalOptions="Center"
+                    Margin="0,0,0,32" />
+
+                <!-- Error banner -->
+                <Border
+                    IsVisible="{Binding SignUpMessageVisible}"
+                    Padding="14,10"
+                    Margin="0,0,0,14"
+                    BackgroundColor="#2a0a1a"
+                    Stroke="#C6426E"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1">
+                    <Label
+                        Text="{Binding ErrorMessage}"
+                        TextColor="#ff8aaa"
+                        FontSize="13"
+                        HorizontalTextAlignment="Center" />
+                </Border>
+
+                <!-- Fields card -->
+                <Border
+                    Padding="20,18"
+                    BackgroundColor="#10102a"
+                    Stroke="#2a2a48"
+                    StrokeShape="RoundRectangle 18"
+                    Margin="0,0,0,16">
+                    <VerticalStackLayout Spacing="4">
+
+                        <!-- First Name -->
+                        <Label Text="FIRST NAME" FontSize="11" TextColor="#7070a0" CharacterSpacing="1.5" Margin="4,0,0,4" />
+                        <Border Padding="14,0" HeightRequest="52" BackgroundColor="#1c1c35" Stroke="#333355" StrokeShape="RoundRectangle 10" Margin="0,0,0,14">
+                            <Entry FontSize="15" Placeholder="First name" PlaceholderColor="#555575" Text="{Binding FName}" TextColor="White" />
+                        </Border>
+
+                        <!-- Last Name -->
+                        <Label Text="LAST NAME" FontSize="11" TextColor="#7070a0" CharacterSpacing="1.5" Margin="4,0,0,4" />
+                        <Border Padding="14,0" HeightRequest="52" BackgroundColor="#1c1c35" Stroke="#333355" StrokeShape="RoundRectangle 10" Margin="0,0,0,14">
+                            <Entry FontSize="15" Placeholder="Last name" PlaceholderColor="#555575" Text="{Binding LName}" TextColor="White" />
+                        </Border>
+
+                        <!-- Email -->
+                        <Label Text="EMAIL" FontSize="11" TextColor="#7070a0" CharacterSpacing="1.5" Margin="4,0,0,4" />
+                        <Border Padding="14,0" HeightRequest="52" BackgroundColor="#1c1c35" Stroke="#333355" StrokeShape="RoundRectangle 10" Margin="0,0,0,14">
+                            <Entry FontSize="15" Keyboard="Email" Placeholder="your@email.com" PlaceholderColor="#555575" Text="{Binding UEmail}" TextColor="White" />
+                        </Border>
+
+                        <!-- Password -->
+                        <Label Text="PASSWORD" FontSize="11" TextColor="#7070a0" CharacterSpacing="1.5" Margin="4,0,0,4" />
+                        <Border Padding="4,0" HeightRequest="52" BackgroundColor="#1c1c35" Stroke="#333355" StrokeShape="RoundRectangle 10" Margin="0,0,0,14">
+                            <Grid ColumnDefinitions="*,Auto" Padding="10,0">
+                                <Entry
+                                    FontSize="15"
+                                    IsPassword="{Binding EntryAsPassword}"
+                                    Placeholder="Min 6 characters"
+                                    PlaceholderColor="#555575"
+                                    Text="{Binding UPassword}"
+                                    TextColor="White"
+                                    BackgroundColor="Transparent"
+                                    VerticalOptions="Center" />
+                                <Button
+                                    Grid.Column="1"
+                                    BackgroundColor="Transparent"
+                                    Command="{Binding TogglePasswordCommand}"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="22"
+                                    Text="{Binding PasswordIconCode}"
+                                    TextColor="#7070a0"
+                                    Padding="0"
+                                    WidthRequest="40"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Mobile -->
+                        <Label Text="MOBILE" FontSize="11" TextColor="#7070a0" CharacterSpacing="1.5" Margin="4,0,0,4" />
+                        <Border Padding="14,0" HeightRequest="52" BackgroundColor="#1c1c35" Stroke="#333355" StrokeShape="RoundRectangle 10" Margin="0,0,0,4">
+                            <Entry FontSize="15" Keyboard="Telephone" Placeholder="10-digit number" PlaceholderColor="#555575" Text="{Binding UMobile}" TextColor="White" />
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Sign Up button -->
+                <Button
+                    Command="{Binding SignUpCommand}"
+                    Text="Create Account"
+                    CornerRadius="14"
+                    HeightRequest="54"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    Margin="0,0,0,16">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="#C6426E" />
+                            <GradientStop Offset="1" Color="#7c3aed" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+                <!-- Sign In link -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="0" Margin="0,0,0,48">
+                    <Label Text="Already have an account?" TextColor="#7070a0" FontSize="14" VerticalOptions="Center" />
+                    <Button
+                        BackgroundColor="Transparent"
+                        Command="{Binding NavigateToSignInCommand}"
+                        Text="Sign In"
+                        TextColor="#C6426E"
+                        FontSize="14"
+                        Padding="6,0" />
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading overlay -->
+        <Grid HorizontalOptions="Fill" IsVisible="{Binding IsBusy}" VerticalOptions="Fill">
+            <BoxView BackgroundColor="#0a0a1f" HorizontalOptions="Fill" Opacity="0.88" VerticalOptions="Fill" />
+            <ActivityIndicator IsRunning="True" WidthRequest="60" Color="#C6426E" />
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="IdanMarkovApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:IdanMarkovApp.Views"
+    Title="HOBBYT"
+    Shell.BackgroundColor="#12122a"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout VerticalOptions="Center">
+
+            <!--  HOME Option  -->
+            <Button
+                Margin="5,4"
+                BackgroundColor="Transparent"
+                Command="{Binding NavigateToHomePageCommand}"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                Text="{Binding HomeIcon}"
+                TextColor="#C6426E"
+                WidthRequest="44"
+                HeightRequest="44" />
+
+            <!--  Account Option  -->
+            <Button
+                Margin="0,4,4,4"
+                BackgroundColor="Transparent"
+                Command="{Binding NavigateToAccountPageCommand}"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                Text="{Binding AccountIcon}"
+                TextColor="#aaa"
+                WidthRequest="44"
+                HeightRequest="44" />
+
+            <!--  IsAdmin Option  -->
+            <Button
+                Margin="0,4,4,4"
+                BackgroundColor="Transparent"
+                Command="{Binding NavigateToAdminPageCommand}"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                IsVisible="{Binding IsAdmin}"
+                Text="{Binding AdminIcon}"
+                TextColor="#aaa"
+                WidthRequest="44"
+                HeightRequest="44" />
+
+            <!--  Settings Option  -->
+            <Button
+                Margin="0,4,4,4"
+                BackgroundColor="Transparent"
+                Command="{Binding NavigateToSettingsCommand}"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                Text="{Binding SettingsIcon}"
+                TextColor="#aaa"
+                WidthRequest="44"
+                HeightRequest="44" />
+
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPageView}"
+        Route="MainPage" />
+</Shell>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.AdminPublicHobbiesView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:IdanMarkovApp.ViewModels"
+    xmlns:model="clr-namespace:IdanMarkovApp.Model"
+    x:Name="publicHobbiesPage"
+    Title="Public Hobbies"
+    x:DataType="vm:AdminPublicHobbiesViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#1a1a2e, Light=#f0f4ff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#16213e, Light=#e4ecff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- Header bar -->
+            <Border
+                Grid.Row="0"
+                Margin="14,10,14,4"
+                Padding="14,10"
+                Stroke="#2a2a40"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="1"
+                BackgroundColor="#10102a">
+                <HorizontalStackLayout Spacing="10">
+                    <Label
+                        Text="&#xe7ef;"
+                        FontFamily="MaterialIcons"
+                        FontSize="20"
+                        TextColor="#C6426E"
+                        VerticalOptions="Center" />
+                    <Label
+                        Text="{Binding Hobbies.Count, StringFormat='{0} community hobbies'}"
+                        FontSize="14"
+                        TextColor="#9090c0"
+                        VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Hobby list -->
+            <CollectionView
+                Grid.Row="1"
+                ItemsSource="{Binding Hobbies}"
+                Margin="14,4,14,0">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout
+                        Padding="20"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Spacing="10"
+                        Margin="0,60,0,0">
+                        <Label Text="&#xe153;" FontFamily="MaterialIcons" FontSize="64" TextColor="#333" HorizontalOptions="Center" />
+                        <Label Text="No public hobbies yet" FontSize="18" TextColor="#555" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Hobby">
+                        <Border
+                            Margin="0,0,0,10"
+                            Padding="14,12"
+                            Stroke="#2a2a40"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Offset="0.0" Color="#252540" />
+                                    <GradientStop Offset="1.0" Color="#1c1c30" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+
+                                <!-- Name -->
+                                <Label
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Text="{Binding Name}"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="Wheat" />
+
+                                <!-- Creator -->
+                                <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="6" Margin="0,4,0,0">
+                                    <Label
+                                        Text="&#xe7fd;"
+                                        FontFamily="MaterialIcons"
+                                        FontSize="12"
+                                        TextColor="#555577"
+                                        VerticalOptions="Center" />
+                                    <Label
+                                        Text="{Binding CreatorName}"
+                                        FontSize="12"
+                                        TextColor="#555577"
+                                        VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+
+                                <!-- Add count -->
+                                <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Spacing="6" Margin="0,3,0,0">
+                                    <Label
+                                        Text="&#xe7ef;"
+                                        FontFamily="MaterialIcons"
+                                        FontSize="12"
+                                        TextColor="#5b8dee"
+                                        VerticalOptions="Center" />
+                                    <Label
+                                        Text="{Binding AddCount, StringFormat='{0} users added'}"
+                                        FontSize="12"
+                                        TextColor="#5b8dee"
+                                        VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+
+                                <!-- Delete button -->
+                                <Button
+                                    Grid.RowSpan="3"
+                                    Grid.Column="1"
+                                    BackgroundColor="Transparent"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="22"
+                                    Text="&#xe92b;"
+                                    TextColor="#ff4444"
+                                    Command="{Binding Source={x:Reference publicHobbiesPage}, Path=BindingContext.DeleteCommand}"
+                                    CommandParameter="{Binding .}"
+                                    WidthRequest="44"
+                                    HeightRequest="44"
+                                    Padding="0"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+
+        <!-- Loading overlay -->
+        <Grid HorizontalOptions="Fill" IsVisible="{Binding IsBusy}" VerticalOptions="Fill">
+            <BoxView BackgroundColor="#0a0a1f" HorizontalOptions="Fill" Opacity="0.88" VerticalOptions="Fill" />
+            <ActivityIndicator IsRunning="True" WidthRequest="80" Color="#C6426E" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

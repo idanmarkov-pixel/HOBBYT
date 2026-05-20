@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.UsersListView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:IdanMarkovApp.Model"
+    xmlns:viewmodels="clr-namespace:IdanMarkovApp.ViewModels"
+    x:Name="usersPage"
+    Title="Users"
+    x:DataType="viewmodels:UsersListViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#1a1a2e, Light=#f0f4ff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#16213e, Light=#e4ecff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Search + filter row -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="14,10,14,4">
+            <SearchBar
+                Grid.Column="0"
+                Placeholder="Search users..."
+                Text="{Binding SearchText}"
+                BackgroundColor="#252540"
+                TextColor="Wheat"
+                PlaceholderColor="#666"
+                CancelButtonColor="#C6426E" />
+            <Button
+                Grid.Column="1"
+                Margin="6,0,0,0"
+                BackgroundColor="#252540"
+                Command="{Binding ClearFilterCommand}"
+                FontFamily="MaterialIcons"
+                FontSize="20"
+                Text="{Binding FilterIcon}"
+                TextColor="#C6426E"
+                CornerRadius="8"
+                WidthRequest="48"
+                HeightRequest="48" />
+        </Grid>
+
+        <Grid Grid.Row="1">
+
+            <!-- Users list -->
+            <CollectionView
+                ItemsSource="{Binding AllUsers}"
+                SelectedItem="{Binding SelectedUser, Mode=TwoWay}"
+                SelectionChangedCommand="{Binding NavigateToAccountPageCommand}"
+                SelectionMode="Single"
+                Margin="14,4,14,0">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout
+                        Padding="20"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Spacing="10"
+                        Margin="0,60,0,0">
+                        <Label Text="&#xe7ef;" FontFamily="MaterialIcons" FontSize="64" TextColor="#333" HorizontalOptions="Center" />
+                        <Label Text="No users found" FontSize="18" TextColor="#555" HorizontalOptions="Center" />
+                        <Label Text="Try a different search" FontSize="13" TextColor="#444" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:AppUser">
+                        <Border
+                            Margin="0,0,0,10"
+                            Padding="16,12"
+                            Stroke="#2a2a40"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Offset="0.0" Color="#252540" />
+                                    <GradientStop Offset="1.0" Color="#1c1c30" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+
+                                <!-- Avatar circle -->
+                                <Border
+                                    Grid.Column="0"
+                                    WidthRequest="42"
+                                    HeightRequest="42"
+                                    StrokeShape="RoundRectangle 21"
+                                    StrokeThickness="0"
+                                    BackgroundColor="#3a1040"
+                                    VerticalOptions="Center">
+                                    <Label
+                                        Text="&#xe7fd;"
+                                        FontFamily="MaterialIcons"
+                                        FontSize="22"
+                                        TextColor="#C6426E"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center" />
+                                </Border>
+
+                                <!-- Name + email -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label
+                                            Text="{Binding FirstName}"
+                                            FontAttributes="Bold"
+                                            FontSize="15"
+                                            TextColor="Wheat" />
+                                        <Label
+                                            Text="{Binding LastName}"
+                                            FontAttributes="Bold"
+                                            FontSize="15"
+                                            TextColor="Wheat" />
+                                        <!-- Admin badge — only shown when IsAdmin = true -->
+                                        <Border
+                                            IsVisible="{Binding IsAdmin}"
+                                            Padding="5,2"
+                                            BackgroundColor="#3a2000"
+                                            StrokeShape="RoundRectangle 6"
+                                            StrokeThickness="0"
+                                            VerticalOptions="Center">
+                                            <Label
+                                                Text="ADMIN"
+                                                FontSize="9"
+                                                FontAttributes="Bold"
+                                                TextColor="#ffd700" />
+                                        </Border>
+                                    </HorizontalStackLayout>
+                                    <Label
+                                        Text="{Binding UserEmail}"
+                                        FontSize="12"
+                                        TextColor="#9090c0" />
+                                    <Label
+                                        Text="{Binding RegDate, StringFormat='Joined {0}'}"
+                                        FontSize="11"
+                                        TextColor="#555" />
+                                </VerticalStackLayout>
+
+                                <!-- Admin toggle button: gold star = admin, gray star = regular -->
+                                <Button
+                                    Grid.Column="2"
+                                    FontFamily="MaterialIcons"
+                                    FontSize="20"
+                                    BackgroundColor="Transparent"
+                                    Command="{Binding Source={x:Reference usersPage}, Path=BindingContext.MakeAdminCommand}"
+                                    CommandParameter="{Binding .}"
+                                    HeightRequest="40"
+                                    WidthRequest="40"
+                                    VerticalOptions="Center"
+                                    ToolTipProperties.Text="Toggle Admin">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsAdmin}" Value="True">
+                                            <Setter Property="Text" Value="&#xe838;" />
+                                            <Setter Property="TextColor" Value="#ffd700" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsAdmin}" Value="False">
+                                            <Setter Property="Text" Value="&#xf02e;" />
+                                            <Setter Property="TextColor" Value="#9090c0" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Loading overlay -->
+            <Grid HorizontalOptions="Fill" IsVisible="{Binding IsBusy}" VerticalOptions="Fill">
+                <BoxView BackgroundColor="#0a0a1f" HorizontalOptions="Fill" Opacity="0.88" VerticalOptions="Fill" />
+                <ActivityIndicator IsRunning="True" WidthRequest="80" Color="#C6426E" />
+            </Grid>
+
+        </Grid>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.DiscoverView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:IdanMarkovApp.ViewModels"
+    xmlns:model="clr-namespace:IdanMarkovApp.Model"
+    x:Name="discoverPage"
+    Title="Discover Hobbies"
+    x:DataType="vm:DiscoverViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#1a1a2e, Light=#f0f4ff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#16213e, Light=#e4ecff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- Community hobbies banner -->
+        <Border
+            Grid.Row="0"
+            Margin="14,10,14,2"
+            Padding="14,10"
+            Stroke="#333355"
+            StrokeShape="RoundRectangle 10"
+            StrokeThickness="1"
+            BackgroundColor="#1a1a35">
+            <HorizontalStackLayout Spacing="10">
+                <Label
+                    Text="&#xe7fb;"
+                    FontFamily="MaterialIcons"
+                    FontSize="24"
+                    TextColor="#C6426E"
+                    VerticalOptions="Center" />
+                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                    <Label
+                        Text="Community Hobbies"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="Wheat" />
+                    <Label
+                        Text="Browse hobbies shared by other users. Tap + to add one to your list."
+                        FontSize="11"
+                        TextColor="#888" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Search bar + sort toggle -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="14,6,14,4">
+            <SearchBar
+                Grid.Column="0"
+                Placeholder="Search hobbies or creators..."
+                Text="{Binding SearchText}"
+                BackgroundColor="#252540"
+                TextColor="Wheat"
+                PlaceholderColor="#888"
+                CancelButtonColor="#C6426E" />
+            <Button
+                Grid.Column="1"
+                Margin="6,0,0,0"
+                BackgroundColor="#252540"
+                Command="{Binding ToggleSortCommand}"
+                Text="{Binding SortLabel}"
+                FontSize="12"
+                TextColor="#C6426E"
+                CornerRadius="8"
+                HeightRequest="48"
+                Padding="10,0" />
+        </Grid>
+
+        <!-- Category filter chips -->
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding FilterCategories}"
+            SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+            SelectionMode="Single"
+            Margin="14,4,14,6"
+            HeightRequest="42">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Border
+                        Padding="14,7"
+                        BackgroundColor="#1e1e38"
+                        Stroke="#444466"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="#1e1e38" />
+                                            <Setter Property="Stroke" Value="#444466" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="#C6426E" />
+                                            <Setter Property="Stroke" Value="#C6426E" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </VisualStateManager.VisualStateGroups>
+                        <Label
+                            Text="{Binding .}"
+                            FontSize="13"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="3">
+
+            <!-- Empty state -->
+            <VerticalStackLayout
+                IsVisible="{Binding HasNoHobbies}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="12">
+                <Label
+                    Text="&#xe7ff;"
+                    FontFamily="MaterialIcons"
+                    FontSize="72"
+                    TextColor="#444"
+                    HorizontalOptions="Center" />
+                <Label
+                    Text="No hobbies found"
+                    FontSize="18"
+                    TextColor="#666"
+                    HorizontalOptions="Center" />
+                <Label
+                    Text="Try a different category or search"
+                    FontSize="13"
+                    TextColor="#444"
+                    HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Hobby list -->
+            <CollectionView
+                ItemsSource="{Binding PublicHobbies}"
+                Margin="14,0,14,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PublicHobbyItemViewModel">
+                        <Border
+                            Margin="0,6,0,0"
+                            Padding="16,12"
+                            Stroke="#2a2a40"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Offset="0.0" Color="#252540" />
+                                    <GradientStop Offset="1.0" Color="#1c1c30" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label
+                                        Text="{Binding Hobby.Name}"
+                                        FontSize="17"
+                                        FontAttributes="Bold"
+                                        TextColor="Wheat" />
+                                    <Label
+                                        Text="{Binding Hobby.Description}"
+                                        FontSize="13"
+                                        TextColor="#999" />
+                                    <!-- Creator -->
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label
+                                            Text="&#xe7fd;"
+                                            FontFamily="MaterialIcons"
+                                            FontSize="13"
+                                            TextColor="#9090c0"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            Text="{Binding Hobby.CreatorName}"
+                                            FontSize="12"
+                                            TextColor="#9090c0"
+                                            VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <!-- Schedule -->
+                                    <HorizontalStackLayout Spacing="5">
+                                        <HorizontalStackLayout.Triggers>
+                                            <DataTrigger TargetType="HorizontalStackLayout" Binding="{Binding Hobby.ScheduleDays}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="HorizontalStackLayout" Binding="{Binding Hobby.ScheduleDays}" Value="">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                        </HorizontalStackLayout.Triggers>
+                                        <Label
+                                            Text="&#xe8b5;"
+                                            FontFamily="MaterialIcons"
+                                            FontSize="13"
+                                            TextColor="#C6426E"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            Text="{Binding Hobby.ScheduleDays}"
+                                            FontSize="12"
+                                            TextColor="#C6426E"
+                                            VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label
+                                            Text="&#xe423;"
+                                            FontFamily="MaterialIcons"
+                                            FontSize="13"
+                                            TextColor="#9090c0"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            Text="{Binding Hobby.GoalDurationMinutes, StringFormat='{0} min'}"
+                                            FontSize="12"
+                                            TextColor="#9090c0"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            Text="{Binding Hobby.ScheduleTime, StringFormat='· {0}'}"
+                                            FontSize="12"
+                                            TextColor="#9090c0"
+                                            VerticalOptions="Center">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Hobby.ScheduleTime}" Value="{x:Null}">
+                                                    <Setter Property="IsVisible" Value="False" />
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Hobby.ScheduleTime}" Value="">
+                                                    <Setter Property="IsVisible" Value="False" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Right column: + button OR checkmark depending on IsAlreadyAdded -->
+                                <Grid Grid.Column="1" VerticalOptions="Center" WidthRequest="50" HeightRequest="50">
+
+                                    <!-- Add button — shown only when NOT already added -->
+                                    <Button
+                                        IsVisible="{Binding IsNotAdded}"
+                                        Text="&#xe147;"
+                                        FontFamily="MaterialIcons"
+                                        FontSize="30"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#C6426E"
+                                        Command="{Binding Source={x:Reference discoverPage}, Path=BindingContext.AddToMyHobbiesCommand}"
+                                        CommandParameter="{Binding .}"
+                                        WidthRequest="50"
+                                        HeightRequest="50"
+                                        Padding="0" />
+
+                                    <!-- Already added checkmark -->
+                                    <Label
+                                        IsVisible="{Binding IsAlreadyAdded}"
+                                        Text="&#xe86c;"
+                                        FontFamily="MaterialIcons"
+                                        FontSize="26"
+                                        TextColor="#4caf82"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        ToolTipProperties.Text="Already in your list" />
+
+                                </Grid>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Loading overlay -->
+            <Grid HorizontalOptions="Fill" IsVisible="{Binding IsBusy}" VerticalOptions="Fill">
+                <BoxView BackgroundColor="#0a0a1f" HorizontalOptions="Fill" Opacity="0.88" VerticalOptions="Fill" />
+                <ActivityIndicator IsRunning="True" WidthRequest="80" Color="#C6426E" />
+            </Grid>
+
+        </Grid>
+    </Grid>
+
+</ContentPage>

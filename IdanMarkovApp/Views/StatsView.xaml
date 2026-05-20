@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.StatsView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:IdanMarkovApp.ViewModels"
+    Title="Progress"
+    x:DataType="vm:StatsViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#1a1a2e, Light=#f0f4ff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#16213e, Light=#e4ecff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16,16,16,32" Spacing="12">
+
+                <!-- Month summary banner -->
+                <Border
+                    Padding="16,14"
+                    Stroke="#2a2a50"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="1">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Offset="0.0" Color="#3a1040" />
+                            <GradientStop Offset="1.0" Color="#1a1a40" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Grid ColumnDefinitions="*,*">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="{Binding MonthLabel}" TextColor="#aaa" FontSize="12" />
+                            <Label Text="{Binding MonthSessions, StringFormat='{0} sessions'}" TextColor="Wheat" FontSize="22" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="End">
+                            <Label Text="Total time" TextColor="#aaa" FontSize="12" />
+                            <Label Text="{Binding MonthTimeDisplay}" TextColor="#C6426E" FontSize="22" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Empty state -->
+                <VerticalStackLayout
+                    IsVisible="{Binding HasNoData}"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    Spacing="10"
+                    Margin="0,40,0,0">
+                    <Label Text="&#xe8f4;" FontFamily="MaterialIcons" FontSize="64" TextColor="#333" HorizontalOptions="Center" />
+                    <Label Text="No data yet" FontSize="17" TextColor="#555" HorizontalOptions="Center" />
+                    <Label Text="Start checking in to see your progress" FontSize="13" TextColor="#444" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Per-hobby stat cards -->
+                <CollectionView
+                    IsVisible="{Binding HasData}"
+                    ItemsSource="{Binding HobbyStats}"
+                    SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:HobbyStatsItemViewModel">
+                            <Border
+                                Margin="0,0,0,10"
+                                Padding="16,14"
+                                Stroke="#2a2a40"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="1">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Offset="0.0" Color="#252540" />
+                                        <GradientStop Offset="1.0" Color="#1c1c30" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <VerticalStackLayout Spacing="10">
+
+                                    <!-- Hobby name -->
+                                    <Label Text="{Binding HobbyName}" TextColor="Wheat" FontSize="17" FontAttributes="Bold" />
+
+                                    <!-- Stats row -->
+                                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+
+                                        <VerticalStackLayout Grid.Column="0" Spacing="2" HorizontalOptions="Center">
+                                            <Label Text="&#xe8f0;" FontFamily="MaterialIcons" FontSize="18" TextColor="#C6426E" HorizontalOptions="Center" />
+                                            <Label Text="{Binding TotalSessions}" TextColor="Wheat" FontSize="15" FontAttributes="Bold" HorizontalOptions="Center" />
+                                            <Label Text="sessions" TextColor="#666" FontSize="10" HorizontalOptions="Center" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="Center">
+                                            <Label Text="&#xe423;" FontFamily="MaterialIcons" FontSize="18" TextColor="#9090c0" HorizontalOptions="Center" />
+                                            <Label Text="{Binding TotalTimeDisplay}" TextColor="Wheat" FontSize="15" FontAttributes="Bold" HorizontalOptions="Center" />
+                                            <Label Text="total time" TextColor="#666" FontSize="10" HorizontalOptions="Center" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="Center">
+                                            <Label Text="&#xe3e3;" FontFamily="MaterialIcons" FontSize="18" TextColor="#FFA040" HorizontalOptions="Center" />
+                                            <Label Text="{Binding CurrentStreak}" TextColor="Wheat" FontSize="15" FontAttributes="Bold" HorizontalOptions="Center" />
+                                            <Label Text="streak" TextColor="#666" FontSize="10" HorizontalOptions="Center" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="3" Spacing="2" HorizontalOptions="Center">
+                                            <Label Text="&#xe80e;" FontFamily="MaterialIcons" FontSize="18" TextColor="#5b8dee" HorizontalOptions="Center" />
+                                            <Label Text="{Binding BestStreak}" TextColor="Wheat" FontSize="15" FontAttributes="Bold" HorizontalOptions="Center" />
+                                            <Label Text="best" TextColor="#666" FontSize="10" HorizontalOptions="Center" />
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+
+                                    <!-- Completion rate (only when scheduled days exist) -->
+                                    <HorizontalStackLayout
+                                        IsVisible="{Binding HasSchedule}"
+                                        Spacing="8"
+                                        Margin="0,4,0,0">
+                                        <Label
+                                            Text="&#xe8f0;"
+                                            FontFamily="MaterialIcons"
+                                            FontSize="14"
+                                            TextColor="#7c3aed"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            Text="{Binding CompletionDisplay}"
+                                            FontSize="13"
+                                            TextColor="#9090c0"
+                                            VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+
+                                    <!-- 7-day dot row -->
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="Last 7 days" TextColor="#555" FontSize="11" />
+                                        <FlexLayout
+                                            Direction="Row"
+                                            JustifyContent="SpaceEvenly"
+                                            BindableLayout.ItemsSource="{Binding WeekDots}">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:DotDay">
+                                                    <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                                                        <Label Text="{Binding DayLabel}" TextColor="#555" FontSize="9" HorizontalOptions="Center" />
+                                                        <BoxView
+                                                            WidthRequest="14"
+                                                            HeightRequest="14"
+                                                            CornerRadius="3"
+                                                            Color="{Binding DotColor}"
+                                                            HorizontalOptions="Center" />
+                                                    </VerticalStackLayout>
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </FlexLayout>
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading overlay -->
+        <Grid HorizontalOptions="Fill" IsVisible="{Binding IsBusy}" VerticalOptions="Fill">
+            <BoxView BackgroundColor="#0a0a1f" HorizontalOptions="Fill" Opacity="0.88" VerticalOptions="Fill" />
+            <ActivityIndicator IsRunning="True" WidthRequest="80" Color="#C6426E" />
+        </Grid>
+    </Grid>
+
+</ContentPage>

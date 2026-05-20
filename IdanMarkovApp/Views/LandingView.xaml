@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="IdanMarkovApp.Views.LandingView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:IdanMarkovApp.ViewModels"
+    NavigationPage.HasNavigationBar="False"
+    x:DataType="vm:LandingViewModel">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="{AppThemeBinding Dark=#0f0c29, Light=#f0f4ff}" />
+            <GradientStop Offset="0.5" Color="{AppThemeBinding Dark=#302b63, Light=#e4ecff}" />
+            <GradientStop Offset="1.0" Color="{AppThemeBinding Dark=#24243e, Light=#dde8ff}" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Main content -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="0"
+            Padding="32,0">
+
+            <!-- Logo icon -->
+            <Label
+                Text="&#xe153;"
+                FontFamily="MaterialIcons"
+                FontSize="72"
+                TextColor="#C6426E"
+                HorizontalOptions="Center"
+                Margin="0,0,0,16" />
+
+            <!-- App name -->
+            <Label
+                Text="HOBBYT"
+                FontSize="48"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Center"
+                CharacterSpacing="6" />
+
+            <!-- Tagline -->
+            <Label
+                Text="Track your passions. Build your streaks."
+                FontSize="15"
+                TextColor="#aaaacc"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Margin="0,8,0,48" />
+
+            <!-- Feature highlights -->
+            <VerticalStackLayout Spacing="16" Margin="0,0,0,56">
+
+                <!-- Check-ins -->
+                <HorizontalStackLayout Spacing="14">
+                    <Border
+                        WidthRequest="40" HeightRequest="40"
+                        BackgroundColor="#3a0f22"
+                        Stroke="#C6426E"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10">
+                        <Label
+                            Text="&#xe877;"
+                            FontFamily="MaterialIcons"
+                            FontSize="20"
+                            TextColor="#C6426E"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="Daily check-ins" TextColor="White" FontSize="14" FontAttributes="Bold" />
+                        <Label Text="Log sessions and track your consistency" TextColor="#8888aa" FontSize="12" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <!-- Streaks -->
+                <HorizontalStackLayout Spacing="14">
+                    <Border
+                        WidthRequest="40" HeightRequest="40"
+                        BackgroundColor="#220a38"
+                        Stroke="#9d4edd"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10">
+                        <Label
+                            Text="&#xe3e3;"
+                            FontFamily="MaterialIcons"
+                            FontSize="20"
+                            TextColor="#9d4edd"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="Streaks &amp; stats" TextColor="White" FontSize="14" FontAttributes="Bold" />
+                        <Label Text="See your progress over time" TextColor="#8888aa" FontSize="12" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <!-- Discover -->
+                <HorizontalStackLayout Spacing="14">
+                    <Border
+                        WidthRequest="40" HeightRequest="40"
+                        BackgroundColor="#0c1838"
+                        Stroke="#5b8dee"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10">
+                        <Label
+                            Text="&#xe7ff;"
+                            FontFamily="MaterialIcons"
+                            FontSize="20"
+                            TextColor="#5b8dee"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="Discover community hobbies" TextColor="White" FontSize="14" FontAttributes="Bold" />
+                        <Label Text="Find new passions shared by others" TextColor="#8888aa" FontSize="12" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+        <!-- Bottom buttons -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="32,0,32,48"
+            Spacing="12">
+
+            <!-- Sign In: solid pink gradient -->
+            <Border
+                HeightRequest="54"
+                StrokeShape="RoundRectangle 14"
+                StrokeThickness="0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Offset="0.0" Color="#C6426E" />
+                        <GradientStop Offset="1.0" Color="#7c3aed" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Button
+                    Command="{Binding GoToSignInCommand}"
+                    Text="Sign In"
+                    BackgroundColor="Transparent"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    TextColor="White" />
+            </Border>
+
+            <!-- Create Account: dark ghost button -->
+            <Button
+                Command="{Binding GoToSignUpCommand}"
+                Text="Create Account"
+                CornerRadius="14"
+                HeightRequest="54"
+                FontSize="17"
+                BackgroundColor="#1e1e40"
+                TextColor="#ccccee"
+                BorderColor="#555577"
+                BorderWidth="1" />
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
